@@ -1,0 +1,10 @@
+.venv/
+.ruff_cache/
+data/__pycache__/
+__pycache__/
+*.py[cod]
+valutatrade_hub/__pycache__/
+
+dist/
+build/
+poetry.lock
