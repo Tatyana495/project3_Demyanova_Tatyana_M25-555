@@ -1,10 +1,20 @@
 .venv/
+
 .ruff_cache/
+.pytest_cache/
+.mypy_cache/
 data/__pycache__/
+
 __pycache__/
 *.py[cod]
 valutatrade_hub/__pycache__/
 
 dist/
 build/
-poetry.lock
+logs/
+*.log
+
+
+data/*.json
+.idea/
+.vscode/

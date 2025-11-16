@@ -1,7 +1,6 @@
-# бизнес-логика
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 from valutatrade_hub.core.currencies import get_currency
@@ -10,9 +9,6 @@ from valutatrade_hub.core.models import Portfolio, User
 from valutatrade_hub.decorators import log_action
 from valutatrade_hub.infra.database import DatabaseManager
 from valutatrade_hub.infra.settings import SettingsLoader
-
-
-# --- синглтоны и конфигурация ---
 
 _db = DatabaseManager()
 _settings = SettingsLoader()
@@ -24,12 +20,12 @@ _DEFAULT_BASE_CURRENCY = str(
 _RATES_TTL_SECONDS = int(_settings.get("RATES_TTL_SECONDS", 300))
 
 
-# --- вспомогательные функции ---
+#  вспомогательные функции
 
 
 def _find_user(
-        users: List[Dict[str, Any]], username: str
-        ) -> Optional[Dict[str, Any]]:
+    users: List[Dict[str, Any]], username: str
+) -> Optional[Dict[str, Any]]:
     """Поиск пользователя по username в списке словарей."""
     uname = (username or "").strip()
     for rec in users:
@@ -68,42 +64,77 @@ def _load_rates() -> Dict[str, Any]:
     """Безопасная загрузка словаря курсов из кэша."""
     try:
         data = _db.rates()
-    except Exception:
+    except Exception:  # noqa: BLE001
         return {}
     return data if isinstance(data, dict) else {}
 
 
+def _parse_iso_utc(value: Optional[str]) -> Optional[datetime]:
+    """Парсит ISO-строку во времени UTC, если возможно."""
+    if not value:
+        return None
+
+    s = str(value)
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+
+    try:
+        return datetime.fromisoformat(s).astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
 def _is_rates_cache_stale(rates: Dict[str, Any]) -> bool:
     """
-    Проверяет устарел ли кэш курсов исходя из поля last_refresh и TTL.
+    Проверяет, устарел ли кэш курсов исходя из last_refresh и TTL.
 
     Если last_refresh отсутствует или некорректен — считаем кэш валидным.
     """
-    last = rates.get("last_refresh")
-    if not last:
+    last_raw = rates.get("last_refresh")
+    if not last_raw:
         return False
-    try:
-        last_dt = datetime.fromisoformat(last)
-    except Exception:
+
+    last_dt = _parse_iso_utc(str(last_raw))
+    if last_dt is None:
         return False
-    age = datetime.utcnow() - last_dt
+
+    now_utc = datetime.now(timezone.utc)
+    age = now_utc - last_dt
     return age.total_seconds() > _RATES_TTL_SECONDS
 
 
 def _refresh_rates_cache() -> Dict[str, Any]:
     """
-    Пытается обновить кэш курсов из внешнего сервиса.
-
-    Сейчас реализована как заглушка — реальная интеграция с Parser Service
-    должна быть добавлена отдельно.
+    Пытается обновить кэш курсов через Parser Service.
 
     :raises ApiRequestError: если обновить курсы не удалось.
     """
-    # TODO: интеграция с Parser Service / внешним API
-    raise ApiRequestError("Обновление курсов из внешнего API не реализовано")
+    try:
+        from valutatrade_hub.parser_service.updater import (
+            update_rates_once,
+        )
+    except Exception as exc:  # noqa: BLE001
+        raise ApiRequestError(
+            f"Parser Service недоступен: {exc}"
+        )
+
+    try:
+        update_rates_once()
+    except ApiRequestError:
+        # пробрасываем доменное исключение как есть
+        raise
+    except Exception as exc:  # noqa: BLE001
+        raise ApiRequestError(
+            f"Ошибка при обновлении курсов: {exc}"
+        )
+
+    rates = _load_rates()
+    if not rates:
+        raise ApiRequestError("Кэш курсов пуст после обновления")
+    return rates
 
 
-# --- операции с пользователями и сессией ---
+# операции с пользователями и сессией
 
 
 @log_action("REGISTER", verbose=False)
@@ -151,11 +182,10 @@ def login_user(username: str, password: str) -> int:
     if rec is None:
         raise ValueError(f"Пользователь '{username}' не найден")
 
-    # соль обязана присутствовать для проверки пароля
     if not rec.get("salt"):
         raise ValueError(
             "Повреждённый профиль пользователя: отсутствует 'salt'"
-            )
+        )
 
     user = User(
         user_id=int(rec["user_id"]),
@@ -188,7 +218,7 @@ def logout_user() -> None:
     _db.clear_session()
 
 
-# --- операции с портфелем ---
+# операции с портфелем
 
 
 def load_portfolio(user_id: int) -> Portfolio:
@@ -201,8 +231,9 @@ def load_portfolio(user_id: int) -> Portfolio:
     raw = _load_portfolio_struct(user_id)
     users: List[Dict[str, Any]] = _db.users()
     rec = next(
-        (u for u in users if int(u.get("user_id", -1)) == int(user_id)), None
-        )
+        (u for u in users if int(u.get("user_id", -1)) == int(user_id)),
+        None,
+    )
     if rec is None:
         raise ValueError("Пользователь не найден")
 
@@ -232,23 +263,33 @@ def get_rate(base: str, quote: str) -> Tuple[float, Optional[str]]:
 
     Источник: кэш data/rates.json формата:
         {
-          "EUR_USD": {"rate": 1.0786, "updated_at": "..."},
-          "BTC_USD": {"rate": 59337.21, "updated_at": "..."},
-          "source": "ParserService",
-          "last_refresh": "..."
+          "pairs": {
+            "EUR_USD": {
+              "rate": 1.0786,
+              "updated_at": "...",
+              "source": "ExchangeRate-API"
+            },
+            "BTC_USD": {
+              "rate": 59337.21,
+              "updated_at": "...",
+              "source": "CoinGecko"
+            }
+          },
+          "last_refresh": "...",
+          "source": "ParserService"
         }
 
     Поддерживается:
       - прямая пара,
       - обратная пара (через 1/r),
-      - расчёт через USD (если нет прямой/обратной).
+      - расчёт через базовую валюту (например, USD).
 
     Возвращает:
         (rate, updated_at) — updated_at может быть None
 
     Ошибки:
         ValueError — некорректные коды валют (пустые строки)
-        CurrencyNotFoundError — если хотя бы один код валюты не поддерживается
+        CurrencyNotFoundError — если код валюты не поддерживается
         KeyError   — курс для пары недоступен в кэше
         ApiRequestError — если кэш устарел и не удалось его обновить
     """
@@ -258,16 +299,19 @@ def get_rate(base: str, quote: str) -> Tuple[float, Optional[str]]:
         raise ValueError("Коды валют не должны быть пустыми")
 
     # Валидация кодов валют через реестр (currencies.py)
-    get_currency(base)   # может бросить CurrencyNotFoundError
-    get_currency(quote)  # может бросить CurrencyNotFoundError
+    get_currency(base)
+    get_currency(quote)
 
     rates = _load_rates()
     if _is_rates_cache_stale(rates):
-        # Пытаемся обновить кэш; при неудаче бросаем ApiRequestError
         rates = _refresh_rates_cache()
 
+    pairs = rates.get("pairs") or {}
+    if not isinstance(pairs, dict):
+        pairs = {}
+
     def _direct(b: str, q: str) -> Optional[Tuple[float, Optional[str]]]:
-        node = rates.get(f"{b}_{q}")
+        node = pairs.get(f"{b}_{q}")
         if isinstance(node, dict) and "rate" in node:
             return float(node["rate"]), node.get("updated_at")
         return None
@@ -336,7 +380,7 @@ def buy_currency(user_id: int, currency_code: str, amount: float) -> float:
     if amount <= 0:
         raise ValueError("Сумма должна быть положительной")
 
-    # Валидация валюты (бросит CurrencyNotFoundError при неуспехе)
+    # Валидация валюты
     get_currency(code)
 
     # Берём курс X -> BASE (обычно USD)
@@ -365,7 +409,7 @@ def sell_currency(user_id: int, currency_code: str, amount: float) -> float:
       - берёт курс X→BASE;
       - гарантирует наличие кошелька BASE;
       - проверяет наличие кошелька для продаваемой валюты
-      и достаточность средств
+        и достаточность средств
         (через Portfolio.sell / Wallet.withdraw, при нехватке
         — InsufficientFundsError);
       - сохраняет портфель.
@@ -387,7 +431,7 @@ def sell_currency(user_id: int, currency_code: str, amount: float) -> float:
     if amount <= 0:
         raise ValueError("Сумма должна быть положительной")
 
-    # Валидация валюты (бросит CurrencyNotFoundError при неуспехе)
+    # Валидация валюты 
     get_currency(code)
 
     price, _ = get_rate(code, _DEFAULT_BASE_CURRENCY)

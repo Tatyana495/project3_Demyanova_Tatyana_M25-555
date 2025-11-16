@@ -1,6 +1,15 @@
-# valutatrade_hub/core/exceptions.py
 from __future__ import annotations
+
 from typing import Optional
+
+__all__ = [
+    "ValutaTradeError",
+    "UserNotFoundError",
+    "InsufficientFundsError",
+    "CurrencyNotFoundError",
+    "ApiRequestError",
+]
+
 
 __all__ = [
     "ValutaTradeError",

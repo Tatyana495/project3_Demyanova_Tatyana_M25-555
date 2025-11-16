@@ -1,0 +1,16 @@
+[
+  {
+    "user_id": 1,
+    "username": "demo",
+    "hashed_password": "5323f814c00daf2e8b6a7029b073b0ae1008d55269181ca5f19db93341a4c419",
+    "salt": "ujaKF_1Zcc8",
+    "registration_date": "2025-11-16T15:33:29.852774"
+  },
+  {
+    "user_id": 2,
+    "username": "bob",
+    "hashed_password": "2214f6a927a9968d031f2c7404202d5c0e38654e4cc2026d7faf00360cdfd895",
+    "salt": "FDuVF46HMlA",
+    "registration_date": "2025-11-16T16:08:56.494512"
+  }
+]

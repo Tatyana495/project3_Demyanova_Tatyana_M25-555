@@ -1,31 +1,32 @@
-# команды
-
 from __future__ import annotations
 
 import argparse
 import sys
-from typing import Any, Dict
+from typing import Any, Dict, List, Tuple
 
 from valutatrade_hub.core import usecases
-from valutatrade_hub.core.exceptions import (
-    InsufficientFundsError,
-    CurrencyNotFoundError,
-    ApiRequestError,
-)
 from valutatrade_hub.core.currencies import _CURRENCY_REGISTRY
+from valutatrade_hub.core.exceptions import (
+    ApiRequestError,
+    CurrencyNotFoundError,
+    InsufficientFundsError,
+)
 from valutatrade_hub.infra.settings import SettingsLoader
-
-
-# конфигурация
+from valutatrade_hub.parser_service.api_clients import (
+    BaseApiClient,
+    CoinGeckoClient,
+    ExchangeRateApiClient,
+)
+from valutatrade_hub.parser_service.config import CRYPTO_ID_MAP
+from valutatrade_hub.parser_service.config import DEFAULT_FIAT_BASE
+from valutatrade_hub.parser_service.storage import load_rates_cache
+from valutatrade_hub.parser_service.updater import RatesUpdater
 
 _settings = SettingsLoader()
 _BASE = (
     str(_settings.get("DEFAULT_BASE_CURRENCY", "USD")).strip().upper()
     or "USD"
 )
-
-
-#  утилиты вывода
 
 
 def _err(msg: str) -> None:
@@ -45,6 +46,13 @@ def _fmt_amount(code: str, value: float) -> str:
     crypto_like = {"BTC", "ETH"}
     prec = 4 if code.upper() in crypto_like else 2
     return f"{value:.{prec}f}"
+
+
+class _EmptyClient(BaseApiClient):  # type: ignore[misc]
+    """Клиент, который ничего не возвращает (для фильтрации источников)."""
+
+    def fetch_rates(self) -> Tuple[Dict[str, float], str]:
+        return {}, ""
 
 
 # команды
@@ -336,12 +344,226 @@ def cmd_get_rate(a: argparse.Namespace) -> None:
     ts_part = f" (обновлено: {ts})" if ts else ""
     print(f"Курс {base}→{quote}: {rate:.8g}{ts_part}")
 
-    # обратный курс, если возможно
+    # обратный курс
     try:
         inv, _ = usecases.get_rate(quote, base)
         print(f"Обратный курс {quote}→{base}: {inv:.8g}")
     except Exception:  # noqa: BLE001
         pass
+
+
+def cmd_update_rates(a: argparse.Namespace) -> None:
+    """Запустить немедленное обновление курсов валют."""
+    source = (a.source or "all").strip().lower()
+    if source not in {"all", "coingecko", "exchangerate"}:
+        _err(
+            "Некорректное значение --source. "
+            "Допустимо: all, coingecko, exchangerate."
+        )
+        sys.exit(1)
+
+    # Настраиваем источники под фильтр
+    if source == "all":
+        updater = RatesUpdater()
+        expect_fiat = True
+        expect_crypto = True
+    elif source == "coingecko":
+        updater = RatesUpdater(
+            fiat_client=_EmptyClient(),
+            crypto_client=CoinGeckoClient(),
+        )
+        expect_fiat = False
+        expect_crypto = True
+    else:
+        updater = RatesUpdater(
+            fiat_client=ExchangeRateApiClient(),
+            crypto_client=_EmptyClient(),
+        )
+        expect_fiat = True
+        expect_crypto = False
+
+    try:
+        result = updater.run_update()
+    except ApiRequestError as e:
+        _err(f"Не удалось обновить курсы: {e}")
+        _err("Проверьте соединение и логи parser_service.")
+        sys.exit(1)
+
+    fiat_count = int(result.get("fiat_count") or 0)
+    crypto_count = int(result.get("crypto_count") or 0)
+    pairs_count = int(result.get("pairs_count") or 0)
+    last_refresh = result.get("last_refresh") or "unknown"
+
+    had_error = (
+        (expect_fiat and fiat_count == 0)
+        or (expect_crypto and crypto_count == 0)
+    )
+
+    if had_error:
+        print(
+            "Update completed with errors. "
+            "Check logs/parser_service for details."
+        )
+    else:
+        print("Update successful.")
+
+    print(
+        "Fiat rates: {fiat}, crypto rates: {crypto}, "
+        "total pairs in cache: {pairs}. ".format(
+            fiat=fiat_count,
+            crypto=crypto_count,
+            pairs=pairs_count,
+        )
+        + "Last refresh: {ts}".format(ts=last_refresh)
+    )
+
+
+def _transform_pairs_to_base(
+    pairs: Dict[str, Dict[str, Any]],
+    base: str,
+) -> Dict[str, Dict[str, Any]]:
+    """Преобразовать пары *_USD в *_BASE (если BASE != DEFAULT_FIAT_BASE)."""
+    base_up = base.strip().upper()
+    if base_up == DEFAULT_FIAT_BASE:
+        return pairs
+
+    base_key = f"{base_up}_{DEFAULT_FIAT_BASE}"
+    base_rec = pairs.get(base_key)
+    if not isinstance(base_rec, dict):
+        raise KeyError(base_up)
+
+    try:
+        base_rate = float(base_rec["rate"])
+    except (TypeError, ValueError, KeyError) as exc:  # noqa: PERF203
+        raise ValueError(f"Некорректный курс для базы '{base_up}'") from exc
+
+    if base_rate <= 0:
+        raise ValueError(f"Некорректный курс для базы '{base_up}'")
+
+    new_pairs: Dict[str, Dict[str, Any]] = {}
+    for key, rec in pairs.items():
+        try:
+            from_code, to_code = key.split("_", 1)
+        except ValueError:
+            continue
+        if to_code != DEFAULT_FIAT_BASE:
+            continue
+        from_code = from_code.strip().upper()
+
+        try:
+            rate_fd = float(rec.get("rate", 0.0))
+        except (TypeError, ValueError):
+            continue
+
+        if from_code == base_up:
+            new_rate = 1.0
+        else:
+            new_rate = rate_fd / base_rate
+
+        new_key = f"{from_code}_{base_up}"
+        new_pairs[new_key] = {
+            "rate": new_rate,
+            "updated_at": rec.get("updated_at"),
+            "source": rec.get("source"),
+        }
+
+    return new_pairs
+
+
+def cmd_show_rates(a: argparse.Namespace) -> None:
+    """Показать список актуальных курсов из локального кэша."""
+    snapshot = load_rates_cache()
+    if not snapshot or not isinstance(snapshot, dict):
+        _err(
+            "Локальный кеш курсов пуст. "
+            "Выполните 'update-rates', чтобы загрузить данные."
+        )
+        sys.exit(1)
+
+    pairs = snapshot.get("pairs") or {}
+    if not isinstance(pairs, dict) or not pairs:
+        _err(
+            "Локальный кеш курсов пуст. "
+            "Выполните 'update-rates', чтобы загрузить данные."
+        )
+        sys.exit(1)
+
+    base = (a.base or DEFAULT_FIAT_BASE).strip().upper()
+
+    try:
+        pairs_view = _transform_pairs_to_base(pairs, base)
+    except KeyError:
+        _err(
+            "Базовая валюта '{base}' не найдена в кеше. "
+            "Сначала выполните 'update-rates'.".format(base=base)
+        )
+        sys.exit(1)
+    except ValueError as e:
+        _err(str(e))
+        sys.exit(1)
+
+    items: List[Tuple[str, Dict[str, Any]]] = sorted(
+        pairs_view.items(),
+        key=lambda kv: kv[0],
+    )
+
+    # фильтр по валюте
+    cur_filter = (a.currency or "").strip().upper()
+    if cur_filter:
+        items = [
+            (k, v)
+            for (k, v) in items
+            if k.startswith(cur_filter + "_")
+        ]
+        if not items:
+            _err(
+                "Курс для '{code}' не найден в кеше.".format(
+                    code=cur_filter,
+                )
+            )
+            sys.exit(1)
+
+    # top — по криптовалютам
+    if a.top is not None and a.top > 0:
+        crypto_codes = set(CRYPTO_ID_MAP.keys())
+        items = [
+            (k, v)
+            for (k, v) in items
+            if k.split("_", 1)[0] in crypto_codes
+        ]
+        if not items:
+            _err("Нет данных по криптовалютам в кеше.")
+            sys.exit(1)
+        items.sort(
+            key=lambda kv: float(kv[1].get("rate", 0.0)),
+            reverse=True,
+        )
+        items = items[: a.top]
+
+    last_refresh = snapshot.get("last_refresh") or "unknown"
+    print(
+        "Rates from cache (updated at {ts}, base={base}):".format(
+            ts=last_refresh,
+            base=base,
+        )
+    )
+
+    for key, rec in items:
+        try:
+            rate = float(rec.get("rate", 0.0))
+        except (TypeError, ValueError):
+            continue
+        updated_at = rec.get("updated_at") or "unknown"
+        source = rec.get("source") or "unknown"
+        print(
+            "- {pair}: {rate:.8g} "
+            "(updated_at={ts}, source={src})".format(
+                pair=key,
+                rate=rate,
+                ts=updated_at,
+                src=source,
+            )
+        )
 
 
 # парсер аргументов
@@ -414,6 +636,50 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--from", dest="from_code", required=True, type=str)
     p.add_argument("--to", dest="to_code", required=True, type=str)
     p.set_defaults(func=cmd_get_rate)
+
+    p = sub.add_parser(
+        "update-rates",
+        help="обновить курсы из внешних API",
+    )
+    p.add_argument(
+        "--source",
+        required=False,
+        type=str,
+        choices=("all", "coingecko", "exchangerate"),
+        default="all",
+        help=(
+            "источник данных (all, coingecko, exchangerate); "
+            "по умолчанию all"
+        ),
+    )
+    p.set_defaults(func=cmd_update_rates)
+
+    p = sub.add_parser(
+        "show-rates",
+        help="показать кешированные курсы из rates.json",
+    )
+    p.add_argument(
+        "--currency",
+        required=False,
+        type=str,
+        help="фильтр по валюте (например, BTC)",
+    )
+    p.add_argument(
+        "--top",
+        required=False,
+        type=int,
+        help="N самых дорогих криптовалют",
+    )
+    p.add_argument(
+        "--base",
+        required=False,
+        type=str,
+        help=(
+            "базовая валюта для отображения "
+            f"(по умолчанию {DEFAULT_FIAT_BASE})"
+        ),
+    )
+    p.set_defaults(func=cmd_show_rates)
 
     return parser
 

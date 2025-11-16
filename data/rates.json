@@ -1,0 +1,840 @@
+{
+  "pairs": {
+    "AED_USD": {
+      "rate": 3.6725,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "AFN_USD": {
+      "rate": 66.3991,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ALL_USD": {
+      "rate": 83.3543,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "AMD_USD": {
+      "rate": 382.1866,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ANG_USD": {
+      "rate": 1.79,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "AOA_USD": {
+      "rate": 915.701,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ARS_USD": {
+      "rate": 1405.0,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "AUD_USD": {
+      "rate": 1.5301,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "AWG_USD": {
+      "rate": 1.79,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "AZN_USD": {
+      "rate": 1.7001,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BAM_USD": {
+      "rate": 1.683,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BBD_USD": {
+      "rate": 2.0,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BDT_USD": {
+      "rate": 122.1852,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BGN_USD": {
+      "rate": 1.6828,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BHD_USD": {
+      "rate": 0.376,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BIF_USD": {
+      "rate": 2956.088,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BMD_USD": {
+      "rate": 1.0,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BND_USD": {
+      "rate": 1.2992,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BOB_USD": {
+      "rate": 6.9257,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BRL_USD": {
+      "rate": 5.2979,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BSD_USD": {
+      "rate": 1.0,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BTN_USD": {
+      "rate": 88.7635,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BWP_USD": {
+      "rate": 14.3305,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BYN_USD": {
+      "rate": 3.1258,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BZD_USD": {
+      "rate": 2.0,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CAD_USD": {
+      "rate": 1.402,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CDF_USD": {
+      "rate": 2149.9897,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CHF_USD": {
+      "rate": 0.7934,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CLF_USD": {
+      "rate": 0.02354,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CLP_USD": {
+      "rate": 930.5748,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CNH_USD": {
+      "rate": 7.0977,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CNY_USD": {
+      "rate": 7.1062,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "COP_USD": {
+      "rate": 3705.9809,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CRC_USD": {
+      "rate": 502.2304,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CUP_USD": {
+      "rate": 24.0,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CVE_USD": {
+      "rate": 94.8807,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "CZK_USD": {
+      "rate": 20.7964,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "DJF_USD": {
+      "rate": 177.721,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "DKK_USD": {
+      "rate": 6.4198,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "DOP_USD": {
+      "rate": 64.2734,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "DZD_USD": {
+      "rate": 130.3068,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "EGP_USD": {
+      "rate": 47.1996,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ERN_USD": {
+      "rate": 15.0,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ETB_USD": {
+      "rate": 152.9799,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "EUR_USD": {
+      "rate": 0.8605,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "FJD_USD": {
+      "rate": 2.2777,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "FKP_USD": {
+      "rate": 0.7596,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "FOK_USD": {
+      "rate": 6.4198,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "GBP_USD": {
+      "rate": 0.7596,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "GEL_USD": {
+      "rate": 2.7065,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "GGP_USD": {
+      "rate": 0.7596,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "GHS_USD": {
+      "rate": 11.1492,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "GIP_USD": {
+      "rate": 0.7596,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "GMD_USD": {
+      "rate": 73.5482,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "GNF_USD": {
+      "rate": 8694.5585,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "GTQ_USD": {
+      "rate": 7.664,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "GYD_USD": {
+      "rate": 209.1957,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "HKD_USD": {
+      "rate": 7.7717,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "HNL_USD": {
+      "rate": 26.307,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "HRK_USD": {
+      "rate": 6.4833,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "HTG_USD": {
+      "rate": 130.9789,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "HUF_USD": {
+      "rate": 330.6275,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "IDR_USD": {
+      "rate": 16713.319,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ILS_USD": {
+      "rate": 3.2332,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "IMP_USD": {
+      "rate": 0.7596,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "INR_USD": {
+      "rate": 88.7636,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "IQD_USD": {
+      "rate": 1308.134,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "IRR_USD": {
+      "rate": 42245.9147,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ISK_USD": {
+      "rate": 126.6591,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "JEP_USD": {
+      "rate": 0.7596,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "JMD_USD": {
+      "rate": 160.6891,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "JOD_USD": {
+      "rate": 0.709,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "JPY_USD": {
+      "rate": 154.4657,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "KES_USD": {
+      "rate": 129.1353,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "KGS_USD": {
+      "rate": 87.4033,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "KHR_USD": {
+      "rate": 4018.9819,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "KID_USD": {
+      "rate": 1.5301,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "KMF_USD": {
+      "rate": 423.328,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "KRW_USD": {
+      "rate": 1455.8468,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "KWD_USD": {
+      "rate": 0.3067,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "KYD_USD": {
+      "rate": 0.8333,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "KZT_USD": {
+      "rate": 523.951,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "LAK_USD": {
+      "rate": 21775.6103,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "LBP_USD": {
+      "rate": 89500.0,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "LKR_USD": {
+      "rate": 304.9153,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "LRD_USD": {
+      "rate": 182.3572,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "LSL_USD": {
+      "rate": 17.094,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "LYD_USD": {
+      "rate": 5.4566,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MAD_USD": {
+      "rate": 9.2483,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MDL_USD": {
+      "rate": 16.9062,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MGA_USD": {
+      "rate": 4474.7069,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MKD_USD": {
+      "rate": 52.8534,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MMK_USD": {
+      "rate": 2097.6376,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MNT_USD": {
+      "rate": 3553.6449,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MOP_USD": {
+      "rate": 8.0049,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MRU_USD": {
+      "rate": 39.9265,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MUR_USD": {
+      "rate": 45.6186,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MVR_USD": {
+      "rate": 15.4426,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MWK_USD": {
+      "rate": 1745.1166,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MXN_USD": {
+      "rate": 18.3249,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MYR_USD": {
+      "rate": 4.1318,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "MZN_USD": {
+      "rate": 63.407,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "NAD_USD": {
+      "rate": 17.094,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "NGN_USD": {
+      "rate": 1438.081,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "NIO_USD": {
+      "rate": 36.7931,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "NOK_USD": {
+      "rate": 10.0891,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "NPR_USD": {
+      "rate": 142.0217,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "NZD_USD": {
+      "rate": 1.7604,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "OMR_USD": {
+      "rate": 0.3845,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "PAB_USD": {
+      "rate": 1.0,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "PEN_USD": {
+      "rate": 3.3687,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "PGK_USD": {
+      "rate": 4.2396,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "PHP_USD": {
+      "rate": 59.0623,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "PKR_USD": {
+      "rate": 282.592,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "PLN_USD": {
+      "rate": 3.6376,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "PYG_USD": {
+      "rate": 7080.5854,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "QAR_USD": {
+      "rate": 3.64,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "RON_USD": {
+      "rate": 4.3723,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "RSD_USD": {
+      "rate": 100.9077,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "RUB_USD": {
+      "rate": 80.8119,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "RWF_USD": {
+      "rate": 1456.9987,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SAR_USD": {
+      "rate": 3.75,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SBD_USD": {
+      "rate": 8.2215,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SCR_USD": {
+      "rate": 13.8746,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SDG_USD": {
+      "rate": 509.1037,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SEK_USD": {
+      "rate": 9.454,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SGD_USD": {
+      "rate": 1.2992,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SHP_USD": {
+      "rate": 0.7596,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SLE_USD": {
+      "rate": 23.2451,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SLL_USD": {
+      "rate": 23245.0794,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SOS_USD": {
+      "rate": 570.5374,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SRD_USD": {
+      "rate": 38.5227,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SSP_USD": {
+      "rate": 4711.4532,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "STN_USD": {
+      "rate": 21.0817,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SYP_USD": {
+      "rate": 11006.2543,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "SZL_USD": {
+      "rate": 17.094,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "THB_USD": {
+      "rate": 32.3992,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "TJS_USD": {
+      "rate": 9.2671,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "TMT_USD": {
+      "rate": 3.5001,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "TND_USD": {
+      "rate": 2.9393,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "TOP_USD": {
+      "rate": 2.3589,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "TRY_USD": {
+      "rate": 42.2971,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "TTD_USD": {
+      "rate": 6.7559,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "TVD_USD": {
+      "rate": 1.5301,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "TWD_USD": {
+      "rate": 30.6446,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "TZS_USD": {
+      "rate": 2421.2435,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "UAH_USD": {
+      "rate": 42.0623,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "UGX_USD": {
+      "rate": 3578.7647,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "UYU_USD": {
+      "rate": 39.764,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "UZS_USD": {
+      "rate": 12056.7001,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "VES_USD": {
+      "rate": 236.4601,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "VND_USD": {
+      "rate": 26255.1515,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "VUV_USD": {
+      "rate": 121.3448,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "WST_USD": {
+      "rate": 2.7883,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "XAF_USD": {
+      "rate": 564.4373,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "XCD_USD": {
+      "rate": 2.7,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "XCG_USD": {
+      "rate": 1.79,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "XDR_USD": {
+      "rate": 0.733,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "XOF_USD": {
+      "rate": 564.4373,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "XPF_USD": {
+      "rate": 102.6827,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "YER_USD": {
+      "rate": 238.4405,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ZAR_USD": {
+      "rate": 17.0941,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ZMW_USD": {
+      "rate": 22.6237,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "ZWL_USD": {
+      "rate": 26.3396,
+      "updated_at": "2025-11-16T00:00:02Z",
+      "source": "ExchangeRate-API"
+    },
+    "BTC_USD": {
+      "rate": 94200.0,
+      "updated_at": "2025-11-16T16:25:17Z",
+      "source": "CoinGecko"
+    },
+    "ETH_USD": {
+      "rate": 3084.07,
+      "updated_at": "2025-11-16T16:25:17Z",
+      "source": "CoinGecko"
+    },
+    "SOL_USD": {
+      "rate": 136.49,
+      "updated_at": "2025-11-16T16:25:17Z",
+      "source": "CoinGecko"
+    }
+  },
+  "last_refresh": "2025-11-16T16:25:17Z"
+}

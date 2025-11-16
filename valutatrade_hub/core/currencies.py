@@ -144,3 +144,53 @@ def get_currency(code: str) -> Currency:
 # Алиасы для обратной совместимости
 Fiat = FiatCurrency
 Crypto = CryptoCurrency
+
+
+def _init_default_registry() -> None:
+    """Инициализирует базовый набор поддерживаемых валют."""
+    defaults = [
+        FiatCurrency(
+            code="USD",
+            name="US Dollar",
+            issuing_country="United States",
+        ),
+        FiatCurrency(
+            code="EUR",
+            name="Euro",
+            issuing_country="Eurozone",
+        ),
+        FiatCurrency(
+            code="GBP",
+            name="Pound Sterling",
+            issuing_country="United Kingdom",
+        ),
+        FiatCurrency(
+            code="RUB",
+            name="Russian Ruble",
+            issuing_country="Russia",
+        ),
+        CryptoCurrency(
+            code="BTC",
+            name="Bitcoin",
+            algorithm="SHA-256",
+            market_cap=1.12e12,
+        ),
+        CryptoCurrency(
+            code="ETH",
+            name="Ethereum",
+            algorithm="Ethash",
+            market_cap=4.8e11,
+        ),
+        CryptoCurrency(
+            code="SOL",
+            name="Solana",
+            algorithm="Proof-of-History",
+            market_cap=8.5e10,
+        ),
+    ]
+    for cur in defaults:
+        register_currency(cur)
+
+
+# Инициализация реестра при импорте модуля
+_init_default_registry()
